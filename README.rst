@@ -69,7 +69,8 @@ Key Features
           return "Hello, {} {}!".format(role.capitalize(), name)
 
 - **Concatenated commands** — Chain multiple commands with ``and``, both
-  in argument mode and in the interactive REPL:
+  in argument mode and in the interactive REPL. Only a standalone ``and``
+  separates commands; an argument such as ``rock-and-roll`` stays intact:
 
   .. code:: bash
 
