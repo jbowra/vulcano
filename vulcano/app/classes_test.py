@@ -25,6 +25,13 @@ class TestVulcanoApp(TestCase):
         expected_commands = ["test name='David and some other people'", "test2 'hi'"]
         self.assertListEqual(expected_commands, split_list_by_arg(args, "and"))
 
+    def test_chain_separator_must_be_a_standalone_token(self):
+        args = ["bye", "rock-and-roll", "and", "bye", "name=and"]
+        self.assertEqual(
+            split_list_by_arg(args, "and"),
+            ["bye rock-and-roll", "bye name=and"],
+        )
+
     def tearDown(self):
         # Remove the singleton instances before continue next test
         VulcanoApp.__instances__ = {}
