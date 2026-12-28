@@ -156,6 +156,6 @@ def split_list_by_arg(lst: list[str], separator: str) -> list[str]:
         return _SPLIT_MARKER_
 
     commands = " ".join(lst)
-    rx = r"(\"[^\"\\]*(?:\\.[^'\\]*)*\")|('[^'\\]*(?:\\.[^'\\]*)*')|\b{0}\b"
-    res = re.sub(rx.format(separator), _what_to_return, commands)
+    rx = r"(\"[^\"\\]*(?:\\.[^'\\]*)*\")|('[^'\\]*(?:\\.[^'\\]*)*')|(?<!\S){0}(?!\S)"
+    res = re.sub(rx.format(re.escape(separator)), _what_to_return, commands)
     return [command.strip() for command in res.split(_SPLIT_MARKER_)]
